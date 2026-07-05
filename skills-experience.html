@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills & Experience – Augustus Francis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent:     '#6366f1',
+            accentHover:'#818cf8',
+            surface:    '#111827',
+            card:       '#1f2937',
+            cardBorder: '#374151',
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0d1117; }
+
+    /* ── Skill badge ── */
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      background-color: #1e2a3a;
+      color: #818cf8;
+      border: 1px solid #374151;
+      letter-spacing: 0.02em;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .skill-badge:hover {
+      background-color: #2d3a52;
+      border-color: #6366f1;
+      color: #c7d2fe;
+    }
+
+    /* ── Skill category card hover ── */
+    .skill-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 1px #6366f1, 0 8px 28px rgba(99,102,241,0.12);
+    }
+
+    /* ── Timeline line ── */
+    .timeline-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #6366f1, #312e81 80%, transparent);
+    }
+
+    /* ── Timeline dot pulse ── */
+    .timeline-dot {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #6366f1;
+      border: 2px solid #0d1117;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
+      flex-shrink: 0;
+    }
+    .timeline-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(99,102,241,0.3);
+      animation: pulse-ring 2.4s ease-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(1);   opacity: 0.6; }
+      70%  { transform: scale(1.9); opacity: 0;   }
+      100% { transform: scale(1.9); opacity: 0;   }
+    }
+
+    /* ── API response code block ── */
+    .code-block {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      line-height: 1.7;
+      background: #0d1117;
+      border: 1px solid #374151;
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      color: #c9d1d9;
+      overflow-x: auto;
+    }
+    .code-key   { color: #79c0ff; }
+    .code-str   { color: #a5d6ff; }
+    .code-punct { color: #8b949e; }
+
+    /* ── Entrance animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-gray-100">
+
+<!-- ════════════════════════════════════════════════════════
+     SKILLS SECTION
+════════════════════════════════════════════════════════ -->
+<section id="skills" class="py-24 px-6 max-w-7xl mx-auto">
+
+  <!-- Section header -->
+  <div class="mb-14 text-center reveal">
+    <p class="font-mono text-accent text-sm tracking-widest uppercase mb-3">// Toolkit</p>
+    <h2 class="text-4xl md:text-5xl font-bold text-white">Skills</h2>
+    <p class="mt-4 text-gray-400 max-w-xl mx-auto">
+      Technologies I reach for in production — and the foundations I've built them on.
+    </p>
+  </div>
+
+  <!-- Three-column skill category grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- ── Core Tech ── -->
+    <div class="skill-card reveal bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
+      <!-- Category label -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-indigo-950 border border-indigo-800 flex items-center justify-center text-lg">
+          ⚡
+        </div>
+        <div>
+          <p class="font-mono text-xs text-accent tracking-widest uppercase">Category 01</p>
+          <h3 class="text-white font-bold text-base">Core Tech</h3>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="h-px bg-cardBorder"></div>
+
+      <!-- Badges -->
+      <div class="flex flex-wrap gap-2">
+        <span class="skill-badge">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M11.998 0C5.372 0 0 5.372 0 11.998c0 6.628 5.372 12 11.998 12 6.628 0 12-5.372 12-12C23.998 5.372 18.626 0 11.998 0zm.004 2.09c5.473 0 9.908 4.435 9.908 9.908s-4.435 9.908-9.908 9.908-9.908-4.435-9.908-9.908 4.435-9.908 9.908-9.908z"/></svg>
+          Python
+        </span>
+        <span class="skill-badge">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="#68A063"><path d="M11.998.252C5.51.252.252 5.51.252 11.998S5.51 23.748 11.998 23.748 23.748 18.49 23.748 11.998 18.49.252 11.998.252z"/></svg>
+          Node.js
+        </span>
+        <span class="skill-badge">⚛ React</span>
+        <span class="skill-badge">🐘 PostgreSQL</span>
+        <span class="skill-badge">🔗 REST API</span>
+        <span class="skill-badge">🏗 Microservices</span>
+      </div>
+
+      <!-- Footer note -->
+      <p class="text-xs text-gray-500 mt-auto font-mono">Used in production @ Aionpixel</p>
+    </div>
+
+    <!-- ── DevOps / Tools ── -->
+    <div class="skill-card reveal bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5" style="transition-delay:0.1s">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-indigo-950 border border-indigo-800 flex items-center justify-center text-lg">
+          🛠
+        </div>
+        <div>
+          <p class="font-mono text-xs text-accent tracking-widest uppercase">Category 02</p>
+          <h3 class="text-white font-bold text-base">DevOps &amp; Tools</h3>
+        </div>
+      </div>
+
+      <div class="h-px bg-cardBorder"></div>
+
+      <div class="flex flex-wrap gap-2">
+        <span class="skill-badge">🐳 Docker</span>
+        <span class="skill-badge">🌿 Git</span>
+        <span class="skill-badge">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.11.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </span>
+        <span class="skill-badge">📓 Jupyter Notebook</span>
+        <span class="skill-badge">🔵 VS Code</span>
+      </div>
+
+      <p class="text-xs text-gray-500 mt-auto font-mono">Workflow &amp; deployment tooling</p>
+    </div>
+
+    <!-- ── AI / Data Science ── -->
+    <div class="skill-card reveal bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5" style="transition-delay:0.2s">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-indigo-950 border border-indigo-800 flex items-center justify-center text-lg">
+          🧠
+        </div>
+        <div>
+          <p class="font-mono text-xs text-accent tracking-widest uppercase">Category 03</p>
+          <h3 class="text-white font-bold text-base">AI &amp; Data Science</h3>
+        </div>
+      </div>
+
+      <div class="h-px bg-cardBorder"></div>
+
+      <div class="flex flex-wrap gap-2">
+        <span class="skill-badge">🔶 TensorFlow</span>
+        <span class="skill-badge">🟠 Keras</span>
+        <span class="skill-badge">📊 Pandas</span>
+        <span class="skill-badge">🔢 NumPy</span>
+        <span class="skill-badge">🌲 Scikit-Learn</span>
+        <span class="skill-badge">📉 Matplotlib</span>
+        <span class="skill-badge">🚀 Streamlit</span>
+      </div>
+
+      <p class="text-xs text-gray-500 mt-auto font-mono">ML, DL &amp; data pipeline work</p>
+    </div>
+
+  </div><!-- /skills grid -->
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     EXPERIENCE SECTION
+════════════════════════════════════════════════════════ -->
+<section id="experience" class="py-24 px-6 max-w-7xl mx-auto">
+
+  <!-- Section header -->
+  <div class="mb-14 text-center reveal">
+    <p class="font-mono text-accent text-sm tracking-widest uppercase mb-3">// Where I've worked</p>
+    <h2 class="text-4xl md:text-5xl font-bold text-white">Experience</h2>
+    <p class="mt-4 text-gray-400 max-w-xl mx-auto">
+      From annotating datasets to designing production ERP modules — a quick look at the roles that shaped my stack.
+    </p>
+  </div>
+
+  <!-- Timeline container -->
+  <div class="relative max-w-3xl mx-auto">
+
+    <!-- Vertical line -->
+    <div class="timeline-line rounded-full"></div>
+
+    <!-- ══ Entry 1 – Aionpixel ══ -->
+    <div class="reveal relative pl-10 pb-16">
+
+      <!-- Dot on the line -->
+      <div class="timeline-dot absolute -left-[3px] top-1"></div>
+
+      <!-- Card -->
+      <div class="skill-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
+
+        <!-- Header row -->
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div>
+            <h3 class="text-white text-xl font-bold">Full Stack Developer</h3>
+            <p class="text-accent font-semibold mt-0.5">Aionpixel Technologies Pvt. Ltd.</p>
+          </div>
+          <span class="shrink-0 font-mono text-xs text-gray-500 bg-gray-800 border border-cardBorder px-3 py-1 rounded-full self-start">
+            Mar 2026 – Present
+          </span>
+        </div>
+
+        <!-- Divider -->
+        <div class="h-px bg-cardBorder"></div>
+
+        <!-- What I worked on -->
+        <div>
+          <p class="text-xs font-mono text-accent uppercase tracking-widest mb-3">// What I built</p>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">
+            Built and maintained features for <span class="text-white font-semibold">Cortex IOS</span> — a multi-tenant School ERP platform with dedicated portals for admins, teachers, parents, and students. Worked across the full stack: React on the frontend, Node.js microservices on the backend, and raw PostgreSQL for fine-grained query control.
+          </p>
+
+          <!-- Bullet highlights -->
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li class="flex gap-2.5">
+              <span class="text-accent mt-0.5 shrink-0">▹</span>
+              Designed and shipped <span class="text-white font-semibold mx-1">10+ full-stack ERP modules</span> end-to-end — including Visitor Management, Library Management, Department Management, Admit Card Generation, and Teacher Training Tracking.
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-accent mt-0.5 shrink-0">▹</span>
+              Architected a strict modular backend pattern across all modules:
+              <span class="font-mono text-indigo-300 ml-1 text-xs">Routes → Controller → Policy → Service → Validator → Repository</span>.
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-accent mt-0.5 shrink-0">▹</span>
+              Enforced a consistent API response structure across every endpoint for seamless frontend-backend contracts.
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-accent mt-0.5 shrink-0">▹</span>
+              Iterated on features directly with product and client stakeholders in an agile, feedback-driven workflow.
+            </li>
+          </ul>
+        </div>
+
+        <!-- API response block -->
+        <div>
+          <p class="text-xs font-mono text-accent uppercase tracking-widest mb-2">// Standardised API Response Shape</p>
+          <pre class="code-block"><span class="code-punct">{</span>
+  <span class="code-key">"success"</span><span class="code-punct">:</span> <span class="code-str">true</span><span class="code-punct">,</span>
+  <span class="code-key">"data"</span><span class="code-punct">:</span>    <span class="code-str">{ /* resource payload */ }</span><span class="code-punct">,</span>
+  <span class="code-key">"message"</span><span class="code-punct">:</span> <span class="code-str">"Visitor record created successfully"</span><span class="code-punct">,</span>
+  <span class="code-key">"meta"</span><span class="code-punct">:</span>    <span class="code-str">{ "page": 1, "total": 42 }</span>
+<span class="code-punct">}</span></pre>
+        </div>
+
+        <!-- Tech used -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="skill-badge">React</span>
+          <span class="skill-badge">Node.js</span>
+          <span class="skill-badge">PostgreSQL</span>
+          <span class="skill-badge">Microservices</span>
+          <span class="skill-badge">REST API</span>
+          <span class="skill-badge">Docker</span>
+          <span class="skill-badge">Git</span>
+        </div>
+
+      </div><!-- /card -->
+    </div><!-- /entry 1 -->
+
+    <!-- ══ Entry 2 – Curvelogics ══ -->
+    <div class="reveal relative pl-10 pb-4" style="transition-delay:0.1s">
+
+      <!-- Dot on the line (slightly different style — past role) -->
+      <div class="absolute -left-[3px] top-1 w-3.5 h-3.5 rounded-full bg-gray-600 border-2 border-[#0d1117] ring-2 ring-gray-700 ring-offset-0 flex-shrink-0"></div>
+
+      <!-- Card -->
+      <div class="skill-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5 opacity-90">
+
+        <!-- Header row -->
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div>
+            <h3 class="text-white text-xl font-bold">Data Annotation Intern</h3>
+            <p class="text-gray-400 font-semibold mt-0.5">Curvelogics Advanced Technologies Pvt. Ltd.</p>
+          </div>
+          <span class="shrink-0 font-mono text-xs text-gray-500 bg-gray-800 border border-cardBorder px-3 py-1 rounded-full self-start">
+            Dec 2025 – Feb 2026
+          </span>
+        </div>
+
+        <!-- Divider -->
+        <div class="h-px bg-cardBorder"></div>
+
+        <!-- Bullet highlights -->
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li class="flex gap-2.5">
+            <span class="text-gray-500 mt-0.5 shrink-0">▹</span>
+            Annotated <span class="text-white font-semibold mx-1">500+ high-quality image samples</span> using Roboflow, directly improving dataset precision for Computer Vision model training pipelines.
+          </li>
+          <li class="flex gap-2.5">
+            <span class="text-gray-500 mt-0.5 shrink-0">▹</span>
+            Collaborated with a 10-person team to establish standardised labelling protocols, achieving <span class="text-white font-semibold mx-1">100% alignment</span> with technical guidelines across all deliverables.
+          </li>
+          <li class="flex gap-2.5">
+            <span class="text-gray-500 mt-0.5 shrink-0">▹</span>
+            Consistently exceeded daily production targets while maintaining rigorous peer-review quality standards.
+          </li>
+        </ul>
+
+        <!-- Tech used -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="skill-badge">Roboflow</span>
+          <span class="skill-badge">Computer Vision</span>
+          <span class="skill-badge">Data Labelling</span>
+          <span class="skill-badge">Quality Review</span>
+        </div>
+
+      </div><!-- /card -->
+    </div><!-- /entry 2 -->
+
+  </div><!-- /timeline -->
+</section>
+
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    revealEls.forEach(el => observer.observe(el));
+  });
+</script>
+
+</body>
+</html>

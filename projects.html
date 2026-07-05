@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects – Augustus Francis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: '#6366f1',      /* electric indigo */
+            accentHover: '#818cf8',
+            surface: '#111827',
+            card: '#1f2937',
+            cardBorder: '#374151',
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0d1117; }
+
+    /* Deep Dive panel transition */
+    .deep-dive-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s ease;
+    }
+    .deep-dive-panel.open {
+      grid-template-rows: 1fr;
+    }
+    .deep-dive-inner { overflow: hidden; }
+
+    /* Pipeline arrow badges */
+    .pipe-step {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .pipe-arrow {
+      color: #6366f1;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Card hover glow */
+    .project-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 0 1px #6366f1, 0 8px 32px rgba(99,102,241,0.15);
+    }
+
+    /* Button active state */
+    .deep-dive-btn.active {
+      background-color: #6366f1;
+      color: #fff;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-gray-100">
+
+<!-- ═══════════════════════════ PROJECTS SECTION ═══════════════════════════ -->
+<section id="projects" class="py-24 px-6 max-w-7xl mx-auto">
+
+  <!-- Section header -->
+  <div class="mb-16 text-center">
+    <p class="font-mono text-accent text-sm tracking-widest uppercase mb-3">// What I've built</p>
+    <h2 class="text-4xl md:text-5xl font-bold text-white">Projects</h2>
+    <p class="mt-4 text-gray-400 max-w-xl mx-auto">
+      A selection of production features and personal projects — ranging from
+      enterprise ERP platforms to ML-powered forecasting engines.
+    </p>
+  </div>
+
+  <!-- Projects grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+
+    <!-- ───────────── CARD 1 – CortexIOS ───────────── -->
+    <article class="project-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
+
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs text-accent tracking-widest uppercase">Full Stack · ERP</span>
+          <h3 class="text-xl font-bold text-white mt-1">CortexIOS</h3>
+          <p class="text-sm text-gray-400 font-mono">School Operating System</p>
+        </div>
+        <span class="shrink-0 text-2xl">🏫</span>
+      </div>
+
+      <!-- Impact statement -->
+      <p class="text-gray-300 text-sm leading-relaxed">
+        A production multi-tenant School ERP platform serving admin, teacher, parent, and student portals — built to handle end-to-end school operations at scale.
+        Delivered 10+ full-stack modules including Visitor Management, Admit Card Generation, and Library Management, each backed by raw PostgreSQL for fine-grained performance control.
+      </p>
+
+      <!-- Tech badges -->
+      <div class="flex flex-wrap gap-2">
+        <span class="badge">React</span>
+        <span class="badge">Node.js</span>
+        <span class="badge">PostgreSQL</span>
+        <span class="badge">Microservices</span>
+        <span class="badge">REST API</span>
+      </div>
+
+      <!-- Deep Dive toggle -->
+      <button
+        class="deep-dive-btn mt-auto self-start px-4 py-2 rounded-lg border border-accent text-accent text-sm font-semibold font-mono transition-colors hover:bg-accent hover:text-white"
+        onclick="toggleDeepDive(this)"
+        aria-expanded="false"
+      >
+        ＋ Deep Dive
+      </button>
+
+      <!-- Deep Dive panel -->
+      <div class="deep-dive-panel">
+        <div class="deep-dive-inner">
+          <div class="pt-4 border-t border-cardBorder">
+            <p class="text-xs font-mono text-accent uppercase tracking-widest mb-4">// Backend Architecture</p>
+
+            <!-- Pipeline diagram -->
+            <div class="flex flex-wrap items-center gap-y-3 gap-x-1 text-sm font-mono mb-5">
+              <div class="pipe-step"><span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Routes</span></div>
+              <span class="pipe-arrow">➔</span>
+              <div class="pipe-step"><span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Controller</span></div>
+              <span class="pipe-arrow">➔</span>
+              <div class="pipe-step"><span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Policy</span></div>
+              <span class="pipe-arrow">➔</span>
+              <div class="pipe-step"><span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Service</span></div>
+              <span class="pipe-arrow">➔</span>
+              <div class="pipe-step"><span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Validator</span></div>
+              <span class="pipe-arrow">➔</span>
+              <div class="pipe-step"><span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Repository</span></div>
+            </div>
+
+            <!-- Layer descriptions -->
+            <ul class="space-y-2 text-xs text-gray-400">
+              <li><span class="text-indigo-400 font-semibold">Routes</span> — Express route definitions; maps HTTP verbs and paths to controllers.</li>
+              <li><span class="text-indigo-400 font-semibold">Controller</span> — Parses request, calls service, sends standardised <code class="text-gray-300 bg-gray-800 px-1 rounded">&#123; success, data, message, meta &#125;</code> response.</li>
+              <li><span class="text-indigo-400 font-semibold">Policy</span> — Role-based access control; enforces tenant isolation before business logic runs.</li>
+              <li><span class="text-indigo-400 font-semibold">Service</span> — Pure business logic layer; orchestrates repository calls and transformations.</li>
+              <li><span class="text-indigo-400 font-semibold">Validator</span> — Input schema validation (Joi/custom) before data touches the DB.</li>
+              <li><span class="text-indigo-400 font-semibold">Repository</span> — Raw PostgreSQL queries; single point of DB access for each module.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ───────────── CARD 2 – Ohari ───────────── -->
+    <article class="project-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
+
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs text-accent tracking-widest uppercase">ML · Finance</span>
+          <h3 class="text-xl font-bold text-white mt-1">Ohari</h3>
+          <p class="text-sm text-gray-400 font-mono">Stock Forecasting Platform</p>
+        </div>
+        <span class="shrink-0 text-2xl">📈</span>
+      </div>
+
+      <!-- Impact statement -->
+      <p class="text-gray-300 text-sm leading-relaxed">
+        An end-to-end stock forecasting platform that combines real-time market data ingestion with an LSTM neural network, achieving <span class="text-accent font-semibold">90%+ prediction accuracy</span> on historical price data.
+        Layered NLP-based financial news analysis on top of the time-series model to surface sentiment signals and improve forecast reliability.
+      </p>
+
+      <!-- Tech badges -->
+      <div class="flex flex-wrap gap-2">
+        <span class="badge">Django</span>
+        <span class="badge">TensorFlow / Keras</span>
+        <span class="badge">LSTM</span>
+        <span class="badge">NLP</span>
+        <span class="badge">REST APIs</span>
+        <span class="badge">Python</span>
+      </div>
+
+      <!-- Deep Dive toggle -->
+      <button
+        class="deep-dive-btn mt-auto self-start px-4 py-2 rounded-lg border border-accent text-accent text-sm font-semibold font-mono transition-colors hover:bg-accent hover:text-white"
+        onclick="toggleDeepDive(this)"
+        aria-expanded="false"
+      >
+        ＋ Deep Dive
+      </button>
+
+      <!-- Deep Dive panel -->
+      <div class="deep-dive-panel">
+        <div class="deep-dive-inner">
+          <div class="pt-4 border-t border-cardBorder">
+            <p class="text-xs font-mono text-accent uppercase tracking-widest mb-4">// System Architecture</p>
+            <ul class="space-y-3 text-xs text-gray-400">
+              <li class="flex gap-3">
+                <span class="text-accent font-mono text-lg leading-none">01</span>
+                <div><span class="text-white font-semibold block mb-0.5">Data Ingestion Layer</span>Django backend polls external market APIs for OHLCV data; raw prices are normalised and stored for model consumption.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-accent font-mono text-lg leading-none">02</span>
+                <div><span class="text-white font-semibold block mb-0.5">LSTM Forecasting Engine</span>Multi-layer LSTM built with TensorFlow/Keras on windowed time-series sequences. Achieves 90%+ accuracy on held-out historical test sets.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-accent font-mono text-lg leading-none">03</span>
+                <div><span class="text-white font-semibold block mb-0.5">NLP Sentiment Signal</span>Financial news headlines are processed with NLP techniques to derive a sentiment score, which is fused with the LSTM output as an additional forecast input.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-accent font-mono text-lg leading-none">04</span>
+                <div><span class="text-white font-semibold block mb-0.5">Presentation Layer</span>Django views serve forecast charts and sentiment summaries to the frontend via REST endpoints.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ───────────── CARD 3 – Fraud Detection ───────────── -->
+    <article class="project-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
+
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs text-accent tracking-widest uppercase">ML · Classification</span>
+          <h3 class="text-xl font-bold text-white mt-1">Fraud Detection System</h3>
+          <p class="text-sm text-gray-400 font-mono">Real-Time Binary Classifier</p>
+        </div>
+        <span class="shrink-0 text-2xl">🔍</span>
+      </div>
+
+      <!-- Impact statement -->
+      <p class="text-gray-300 text-sm leading-relaxed">
+        A binary classification system using Logistic Regression with a robust preprocessing pipeline — OneHotEncoding for categoricals and StandardScaler for feature normalisation — to detect fraudulent transactions on structured datasets.
+        Deployed as a live <span class="text-accent font-semibold">Streamlit web application</span> with Joblib model persistence, enabling real-time inference via a clean browser UI.
+      </p>
+
+      <!-- Tech badges -->
+      <div class="flex flex-wrap gap-2">
+        <span class="badge">Python</span>
+        <span class="badge">Scikit-learn</span>
+        <span class="badge">Streamlit</span>
+        <span class="badge">Pandas</span>
+        <span class="badge">NumPy</span>
+        <span class="badge">Joblib</span>
+      </div>
+
+      <!-- Deep Dive toggle -->
+      <button
+        class="deep-dive-btn mt-auto self-start px-4 py-2 rounded-lg border border-accent text-accent text-sm font-semibold font-mono transition-colors hover:bg-accent hover:text-white"
+        onclick="toggleDeepDive(this)"
+        aria-expanded="false"
+      >
+        ＋ Deep Dive
+      </button>
+
+      <!-- Deep Dive panel -->
+      <div class="deep-dive-panel">
+        <div class="deep-dive-inner">
+          <div class="pt-4 border-t border-cardBorder">
+            <p class="text-xs font-mono text-accent uppercase tracking-widest mb-4">// ML Pipeline</p>
+            <div class="flex flex-wrap items-center gap-y-3 gap-x-1 text-sm font-mono mb-5">
+              <span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Raw Data</span>
+              <span class="pipe-arrow">➔</span>
+              <span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">EDA (Jupyter)</span>
+              <span class="pipe-arrow">➔</span>
+              <span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">OneHotEncoder</span>
+              <span class="pipe-arrow">➔</span>
+              <span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">StandardScaler</span>
+              <span class="pipe-arrow">➔</span>
+              <span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Logistic Regression</span>
+              <span class="pipe-arrow">➔</span>
+              <span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Joblib (persist)</span>
+              <span class="pipe-arrow">➔</span>
+              <span class="px-3 py-1 rounded-md bg-indigo-950 border border-indigo-700 text-indigo-300 text-xs">Streamlit App</span>
+            </div>
+            <ul class="space-y-2 text-xs text-gray-400">
+              <li><span class="text-indigo-400 font-semibold">EDA</span> — Exploratory analysis in Jupyter Notebook using Pandas/NumPy to understand class imbalance and feature distributions.</li>
+              <li><span class="text-indigo-400 font-semibold">Preprocessing</span> — Categorical features encoded with OneHotEncoder; numerics normalised with StandardScaler inside a Scikit-learn Pipeline.</li>
+              <li><span class="text-indigo-400 font-semibold">Model</span> — Logistic Regression trained and evaluated; serialised via Joblib for production reuse.</li>
+              <li><span class="text-indigo-400 font-semibold">Deployment</span> — Streamlit app loads the persisted model and scores new transaction inputs in real time.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ───────────── CARD 4 – Crop Recommendation ───────────── -->
+    <article class="project-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
+
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs text-accent tracking-widest uppercase">ML · AgriTech</span>
+          <h3 class="text-xl font-bold text-white mt-1">Crop Recommendation System</h3>
+          <p class="text-sm text-gray-400 font-mono">Agricultural Intelligence Engine</p>
+        </div>
+        <span class="shrink-0 text-2xl">🌾</span>
+      </div>
+
+      <!-- Impact statement -->
+      <p class="text-gray-300 text-sm leading-relaxed">
+        A high-accuracy crop recommendation engine powered by a <span class="text-accent font-semibold">Random Forest Classifier</span> that predicts optimal crop types from soil composition and climatic parameters.
+        Shipped as a complete web application with an HTML/CSS frontend and a Flask backend, delivering real-time, user-friendly agricultural insights from a single form submission.
+      </p>
+
+      <!-- Tech badges -->
+      <div class="flex flex-wrap gap-2">
+        <span class="badge">Python</span>
+        <span class="badge">Scikit-learn</span>
+        <span class="badge">Random Forest</span>
+        <span class="badge">Flask</span>
+        <span class="badge">HTML / CSS</span>
+        <span class="badge">Pandas</span>
+      </div>
+
+      <!-- Deep Dive toggle -->
+      <button
+        class="deep-dive-btn mt-auto self-start px-4 py-2 rounded-lg border border-accent text-accent text-sm font-semibold font-mono transition-colors hover:bg-accent hover:text-white"
+        onclick="toggleDeepDive(this)"
+        aria-expanded="false"
+      >
+        ＋ Deep Dive
+      </button>
+
+      <!-- Deep Dive panel -->
+      <div class="deep-dive-panel">
+        <div class="deep-dive-inner">
+          <div class="pt-4 border-t border-cardBorder">
+            <p class="text-xs font-mono text-accent uppercase tracking-widest mb-4">// System Design</p>
+            <ul class="space-y-3 text-xs text-gray-400">
+              <li class="flex gap-3">
+                <span class="text-accent font-mono text-lg leading-none">01</span>
+                <div><span class="text-white font-semibold block mb-0.5">Feature Engineering</span>Inputs — N, P, K ratios, temperature, humidity, pH, and rainfall — are cleaned and prepared using Pandas before training.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-accent font-mono text-lg leading-none">02</span>
+                <div><span class="text-white font-semibold block mb-0.5">Random Forest Model</span>Ensemble of decision trees trained on labelled agronomic data; high accuracy achieved through majority-vote aggregation across trees.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-accent font-mono text-lg leading-none">03</span>
+                <div><span class="text-white font-semibold block mb-0.5">Flask API</span>Python Flask server exposes a prediction endpoint; loads the persisted model and returns the top recommended crop for given soil/climate inputs.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-accent font-mono text-lg leading-none">04</span>
+                <div><span class="text-white font-semibold block mb-0.5">Frontend Interface</span>Plain HTML/CSS form collects soil parameters and renders the recommendation result without any JS framework overhead.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /grid -->
+</section><!-- /projects -->
+
+<!-- ═══════════════════════ SHARED STYLES (injected via Tailwind @apply equiv) ═══════════════════════ -->
+<style>
+  /* Tech stack badge */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    background-color: #1e2a3a;
+    color: #818cf8;
+    border: 1px solid #374151;
+    letter-spacing: 0.02em;
+  }
+</style>
+
+<!-- ═══════════════════════════ JAVASCRIPT ═══════════════════════════ -->
+<script>
+  /**
+   * Toggles the Deep Dive panel for a given card.
+   * Uses CSS grid-template-rows trick for smooth height animation.
+   */
+  function toggleDeepDive(btn) {
+    const card  = btn.closest('article');
+    const panel = card.querySelector('.deep-dive-panel');
+    const isOpen = panel.classList.contains('open');
+
+    if (isOpen) {
+      panel.classList.remove('open');
+      btn.classList.remove('active');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = '＋ Deep Dive';
+    } else {
+      panel.classList.add('open');
+      btn.classList.add('active');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.textContent = '－ Close';
+    }
+  }
+
+  /**
+   * Subtle entrance animation: cards fade + slide up on scroll into view.
+   */
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.project-card');
+
+    cards.forEach((card, i) => {
+      card.style.opacity  = '0';
+      card.style.transform = 'translateY(28px)';
+      card.style.transition = `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`;
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity  = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    cards.forEach(card => observer.observe(card));
+  });
+</script>
+
+</body>
+</html>
