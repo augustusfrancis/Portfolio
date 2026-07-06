@@ -31,7 +31,7 @@ Welcome to my personal portfolio repository! This is a single-page, responsive w
     "meta": {} 
   }
 
-  ### 2. Ohari — Full-Stack Stock Forecasting Platform
+### 2. Ohari — Full-Stack Stock Forecasting Platform
 * **Stack:** Django, TensorFlow, Keras, LSTM, NLP APIs, Python[cite: 2]
 * **Core Contribution:** Engineered a high-reliability stock trend forecasting engine powered by an LSTM-based deep neural network, hitting 90%+ prediction accuracy on historical datasets[cite: 2]. Integrated real-time market data pipelines alongside NLP text sentiment mining of global financial news feeds[cite: 2].
 
@@ -56,6 +56,6 @@ Welcome to my personal portfolio repository! This is a single-page, responsive w
 
 ## 📬 Connect With Me
 
-* **Email:** [augustusoff01@gmail.com](mailto:augustusoff01@gmail.com)[cite: 2]
-* **LinkedIn:** [Augustus Francis](https://www.linkedin.com/in/augustus-francis-7a4521398?utm_source=share_via&utm_content=profile&utm_medium=member_android)[cite: 2]
-* **GitHub:** [github.com/augustusfrancis](https://github.com/augustusfrancis)[cite: 2]
+* **Email:** [augustusoff01@gmail.com](mailto:augustusoff01@gmail.com)
+* **LinkedIn:** [augustusfrancis](https://www.linkedin.com/in/augustus-francis-7a4521398?utm_source=share_via&utm_content=profile&utm_medium=member_android)
+* **GitHub:** [github.com/augustusfrancis](https://github.com/augustusfrancis)
