@@ -446,11 +446,17 @@
 
     <!-- CTA buttons -->
     <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-      <a href="#" class="btn-primary" onclick="downloadResume(event)">
+      <a href="Augustus_Francis_Full_Stack_Developer_Resume.pdf" download class="btn-primary">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
         </svg>
-        Download Resume
+        Resume PDF
+      </a>
+      <a href="Augustus_Francis_Full_Stack_Developer_Resume.docx" download class="btn-outline">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        Resume DOCX
       </a>
       <a href="#projects" class="btn-outline">
         View Projects
@@ -992,25 +998,6 @@
      JAVASCRIPT
 ══════════════════════════════════════════════════════ -->
 <script>
-  /* ── Download both resume files ── */
-  function downloadResume(e) {
-    e.preventDefault();
-    const files = [
-      'Augustus_Francis_Full_Stack_Developer_Resume.pdf',
-      'Augustus_Francis_Full_Stack_Developer_Resume.docx',
-    ];
-    files.forEach((file, i) => {
-      setTimeout(() => {
-        const a = document.createElement('a');
-        a.href = file;
-        a.download = file;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      }, i * 400); /* slight delay between triggers so browsers don't block the second */
-    });
-  }
-
   /* ── Navbar: add glass on scroll ── */
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
