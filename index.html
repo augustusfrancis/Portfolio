@@ -267,11 +267,23 @@
       border-radius: 50%; background: #6366f1;
       border: 2px solid #0d1117;
       box-shadow: 0 0 0 3px rgba(99,102,241,0.25); flex-shrink: 0;
+      transition: background 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
     }
     .timeline-dot::after {
       content: ''; position: absolute; inset: -4px; border-radius: 50%;
       border: 1px solid rgba(99,102,241,0.3);
       animation: pulse-ring 2.4s ease-out infinite;
+      transition: opacity 0.3s ease;
+    }
+    /* Dimmed state for inactive dots */
+    .timeline-dot.dim {
+      background: #374151;
+      box-shadow: 0 0 0 3px rgba(55,65,81,0.25);
+      opacity: 0.45;
+    }
+    .timeline-dot.dim::after {
+      animation: none;
+      opacity: 0;
     }
     @keyframes pulse-ring {
       0%   { transform:scale(1);   opacity:0.6; }
@@ -474,7 +486,7 @@
       <div class="md:col-span-2 flex justify-center reveal">
         <div class="relative">
           <div class="w-52 h-52 rounded-2xl bg-card border border-cardBorder flex items-center justify-center overflow-hidden select-none">
-            <img src="images/me.jpeg" alt="Augustus Francis" class="w-full h-full object-cover">
+            <img src="images/profile.jpeg" alt="Augustus Francis" class="w-full h-full object-cover">
           </div>
           <!-- Floating accent badge -->
           <div class="absolute -bottom-4 -right-4 bg-accent text-white text-xs font-mono font-bold px-3 py-1.5 rounded-xl shadow-lg">
@@ -765,8 +777,8 @@
       <div class="timeline-line rounded-full"></div>
 
       <!-- ── Aionpixel ── -->
-      <div class="reveal relative pl-10 pb-14">
-        <div class="timeline-dot absolute -left-[6px] top-1.5"></div>
+      <div class="reveal relative pl-10 pb-14" data-timeline-entry>
+        <div class="timeline-dot absolute -left-[6px] top-1.5" id="dot-aionpixel"></div>
         <div class="skill-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
             <div>
@@ -774,7 +786,7 @@
               <p class="text-accent font-semibold mt-0.5">Aionpixel Technologies Pvt. Ltd.</p>
             </div>
             <span class="shrink-0 font-mono text-xs text-gray-500 bg-gray-800 border border-cardBorder px-3 py-1 rounded-full self-start">
-              Mar 2026 – Present
+              Mar 2026 – Sept 2026
             </span>
           </div>
           <div class="h-px bg-cardBorder"></div>
@@ -808,8 +820,8 @@
       </div>
 
       <!-- ── Curvelogics ── -->
-      <div class="reveal relative pl-10 pb-4" style="transition-delay:0.1s">
-        <div class="absolute -left-[6px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-600 border-2 border-[#0d1117] ring-2 ring-gray-700"></div>
+      <div class="reveal relative pl-10 pb-4" style="transition-delay:0.1s" data-timeline-entry>
+        <div class="timeline-dot absolute -left-[6px] top-1.5" id="dot-curvelogics"></div>
         <div class="skill-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
             <div>
@@ -920,6 +932,13 @@
             Professional certification covering advanced ML algorithms, deep learning architectures,
             data pipelines, and applied Python for production AI systems.
           </p>
+          <a href="https://datascience.one/certificates/IBW0FLLJoBNvsrU_/" target="_blank" rel="noopener"
+             class="mt-3 self-start inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-accent text-accent text-xs font-semibold font-mono transition-colors hover:bg-accent hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            See Credentials
+          </a>
         </div>
       </div>
 
@@ -977,8 +996,8 @@
   function downloadResume(e) {
     e.preventDefault();
     const files = [
-      'Augustus_Francis_Software_Developer_Resume.pdf',
-      'Augustus_Francis_Software_Developer_Resume.docx',
+      'Augustus_Francis_Full_Stack_Developer_Resume.pdf',
+      'Augustus_Francis_Full_Stack_Developer_Resume.docx',
     ];
     files.forEach((file, i) => {
       setTimeout(() => {
@@ -1053,7 +1072,37 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   });
 
-  /* ── Active nav link highlight on scroll ── */
+  /* ── Active timeline dot highlight on scroll ── */
+  (function () {
+    const entries = document.querySelectorAll('[data-timeline-entry]');
+    if (!entries.length) return;
+
+    function updateActiveDot() {
+      const viewportMid = window.scrollY + window.innerHeight / 2;
+      let activeIndex = 0;
+
+      entries.forEach((entry, i) => {
+        const rect = entry.getBoundingClientRect();
+        const entryTop = rect.top + window.scrollY;
+        if (entryTop <= viewportMid) activeIndex = i;
+      });
+
+      entries.forEach((entry, i) => {
+        const dot = entry.querySelector('.timeline-dot');
+        if (!dot) return;
+        if (i === activeIndex) {
+          dot.classList.remove('dim');
+        } else {
+          dot.classList.add('dim');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveDot, { passive: true });
+    updateActiveDot(); // run once on load
+  })();
+
+
   const sections  = document.querySelectorAll('section[id]');
   const navLinks  = document.querySelectorAll('.nav-link');
   window.addEventListener('scroll', () => {

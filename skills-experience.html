@@ -81,6 +81,7 @@
       border: 2px solid #0d1117;
       box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
       flex-shrink: 0;
+      transition: background 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
     }
     .timeline-dot::after {
       content: '';
@@ -89,6 +90,16 @@
       border-radius: 50%;
       border: 1px solid rgba(99,102,241,0.3);
       animation: pulse-ring 2.4s ease-out infinite;
+      transition: opacity 0.3s ease;
+    }
+    .timeline-dot.dim {
+      background: #374151;
+      box-shadow: 0 0 0 3px rgba(55,65,81,0.25);
+      opacity: 0.45;
+    }
+    .timeline-dot.dim::after {
+      animation: none;
+      opacity: 0;
     }
     @keyframes pulse-ring {
       0%   { transform: scale(1);   opacity: 0.6; }
@@ -258,10 +269,10 @@
     <div class="timeline-line rounded-full"></div>
 
     <!-- ══ Entry 1 – Aionpixel ══ -->
-    <div class="reveal relative pl-10 pb-16">
+    <div class="reveal relative pl-10 pb-16" data-timeline-entry>
 
       <!-- Dot on the line -->
-      <div class="timeline-dot absolute -left-[3px] top-1"></div>
+      <div class="timeline-dot absolute -left-[3px] top-1" id="dot-aionpixel-se" data-dot></div>
 
       <!-- Card -->
       <div class="skill-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5">
@@ -335,10 +346,10 @@
     </div><!-- /entry 1 -->
 
     <!-- ══ Entry 2 – Curvelogics ══ -->
-    <div class="reveal relative pl-10 pb-4" style="transition-delay:0.1s">
+    <div class="reveal relative pl-10 pb-4" style="transition-delay:0.1s" data-timeline-entry>
 
-      <!-- Dot on the line (slightly different style — past role) -->
-      <div class="absolute -left-[3px] top-1 w-3.5 h-3.5 rounded-full bg-gray-600 border-2 border-[#0d1117] ring-2 ring-gray-700 ring-offset-0 flex-shrink-0"></div>
+      <!-- Dot on the line (active state driven by scroll) -->
+      <div class="timeline-dot absolute -left-[3px] top-1" id="dot-curvelogics-se" data-dot></div>
 
       <!-- Card -->
       <div class="skill-card bg-card border border-cardBorder rounded-2xl p-7 flex flex-col gap-5 opacity-90">
@@ -406,6 +417,35 @@
 
     revealEls.forEach(el => observer.observe(el));
   });
+
+  /* ── Active timeline dot highlight on scroll ── */
+  (function () {
+    const entries = document.querySelectorAll('[data-timeline-entry]');
+    if (!entries.length) return;
+
+    function updateActiveDot() {
+      const viewportMid = window.scrollY + window.innerHeight / 2;
+      let activeIndex = 0;
+
+      entries.forEach((entry, i) => {
+        const entryTop = entry.getBoundingClientRect().top + window.scrollY;
+        if (entryTop <= viewportMid) activeIndex = i;
+      });
+
+      entries.forEach((entry, i) => {
+        const dot = entry.querySelector('.timeline-dot');
+        if (!dot) return;
+        if (i === activeIndex) {
+          dot.classList.remove('dim');
+        } else {
+          dot.classList.add('dim');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveDot, { passive: true });
+    updateActiveDot();
+  })();
 </script>
 
 </body>
